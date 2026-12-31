@@ -9,3 +9,7 @@ What do you always have to re-explain to a new chat? Try the example and [join t
 ## For each update
 
 Write what changed, how you tested it, what remains and one way people can help. Link the public issue or commit. Use a fictional project and review the entire screenshot, including tabs and account menus. Omit private chats, tokens, real customer data, unpublished vulnerabilities and raw logs. Get consent before crediting people outside GitHub.
+
+## Portable memory · Saving a handoff
+
+You can now save the preview as handoff.md and see its length before pasting it into another chat. We tested the downloaded bytes with emoji, Hindi text and line breaks in Chromium at 360 and 1280 pixels. Downloads stay on your device. Next up is [designing private cloud memory](https://github.com/rehanhsn/Making-2nd/issues/1). What information would you want to keep out of a shared brief?

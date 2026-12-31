@@ -5,9 +5,15 @@ We're building a browser-based workspace where your goals, decisions and next st
 
 ## Try it in a minute
 
-Download [index.html](index.html) with GitHub’s **Download raw file** button and open it in your browser. Select **Try example**, edit the next step, then choose **Copy handoff**. Review the text before pasting it into another chat.
+Download [index.html](index.html) with GitHub’s **Download raw file** button and open it in your browser. Select **Try example**, edit the next step, then choose **Copy handoff** or **Download .md**. The live count includes Markdown headings and line breaks. Review the text before pasting it into another chat.
 
 The page sends no network requests. It has no cloud sync, persistent storage or AI integration yet. Save a copy before closing the tab.
+
+## Planning
+
+Follow [Project #4](https://github.com/users/rehanhsn/projects/4/views/1) and [the planning issue](https://github.com/rehanhsn/Making-2nd/issues/8). Before starting work, record the issue, scope and test plan. Link the tested commit or pull request and CI result before marking work done.
+
+Maintainers with project write access can import the first eight issues from the repository root with `bash scripts/import-project.sh` using an authenticated GitHub CLI. The script checks access first and leaves existing board settings alone. For future issues and pull requests, enable **Workflows → Auto-add to project** for this repository with the filter `is:open`.
 
 ## Build with us
 

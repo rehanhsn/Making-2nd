@@ -25,6 +25,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.65 monospace;color:#
 button{font:600 14px system-ui;background:#eaf0e6;color:#173f35;border:0;border-radius:8px;padding:10px 14px;cursor:pointer}
 button:hover{filter:brightness(.93)}
 button:disabled{opacity:.5;cursor:default}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.actions button{flex:1 1 135px}
 #copy{background:#c2f17e;padding:14px}
 output{font-size:14px;margin-bottom:8px}
 footer{margin-top:20px;font-size:14px}
@@ -46,7 +48,11 @@ footer{margin-top:20px;font-size:14px}
 <div class="row"><h2>Handoff preview</h2><small>MARKDOWN</small></div>
 <pre id="preview" tabindex="0"></pre>
 <output role="status"></output>
+<span id="count">0 characters</span>
+<div class="actions">
 <button id="copy">Copy handoff</button>
+<button id="download">Download .md</button>
+</div>
 </article>
 </div>
 <footer>Notes stay in this tab. Review for secrets before sharing.<button id="clear">Clear notes</button></footer>
@@ -56,12 +62,15 @@ const fields = [...document.querySelectorAll('input,textarea')];
 const preview = document.querySelector('pre');
 const statusLine = document.querySelector('output');
 const copyButton = document.querySelector('#copy');
+const downloadButton = document.querySelector('#download');
+const count = document.querySelector('#count');
 function refresh() {
   const headings = ['# ', '## Goal\n', '## Decisions\n', '## Next step\n'];
   const brief = fields.map((field,i) => field.value.trim() && headings[i]+field.value.trim())
     .filter(Boolean).join('\n\n');
   preview.textContent = brief || 'Your notes will appear here.';
-  copyButton.disabled = !brief;
+  copyButton.disabled = downloadButton.disabled = !brief;
+  count.textContent = Array.from(brief).length + ' characters';
   statusLine.textContent = '';
 }
 function replaceNotes(values) {
@@ -75,6 +84,14 @@ document.querySelector('#sample').onclick = () => replaceNotes([
   'Sketch a mobile search screen for the catalog.'
 ]);
 document.querySelector('#clear').onclick = () => replaceNotes([]);
+downloadButton.onclick = () => {
+  const file = new Blob([preview.textContent], {type: 'text/markdown;charset=utf-8'});
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(file);
+  link.download = 'handoff.md';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+};
 copyButton.onclick = async () => {
   try {
     await navigator.clipboard.writeText(preview.textContent);

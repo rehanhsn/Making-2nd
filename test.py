@@ -1,0 +1,29 @@
+"""Run with Playwright and Chromium installed."""
+from pathlib import Path
+from shutil import which
+from playwright.sync_api import sync_playwright
+
+with sync_playwright() as runner:
+    browser = runner.chromium.launch(executable_path=which("chromium"))
+    for width in (360, 1280):
+        page = browser.new_page(viewport={"width": width, "height": 800})
+        requests = []
+        page.on("request", lambda request: requests.append(request.url))
+        page.set_content(Path("index.html").read_text(encoding="utf-8"))
+        assert page.is_disabled("#copy")
+        page.click("#sample")
+        assert "Seed Library" in page.inner_text("pre")
+        page.fill("#goal", "<img src=x>")
+        assert not page.locator("img").count()
+        assert "<img src=x>" in page.inner_text("pre")
+        assert page.evaluate("document.body.scrollWidth <= innerWidth")
+        page.evaluate("Object.defineProperty(navigator,'clipboard',{value:{writeText:t=>window.copied=t}})")
+        page.click("#copy")
+        assert page.evaluate("window.copied") == page.inner_text("pre")
+        page.once("dialog", lambda dialog: dialog.accept())
+        page.click("#clear")
+        assert page.is_disabled("#copy")
+        assert not requests
+        page.close()
+        print(width, "passed")
+    browser.close()

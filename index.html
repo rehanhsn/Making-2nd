@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Making-2nd • Project handoff</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5ef;color:#193d35;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:0 5% 50px}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:24px 0;border-bottom:1px solid #ced5c9}
+strong{font-size:22px;letter-spacing:-1px}
+strong:before{content:"✳";background:#c2f17e;border-radius:10px;padding:3px 9px;margin-right:9px}
+small{font:12px monospace;letter-spacing:1px}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.1;letter-spacing:-.05em;margin:48px 0 12px}
+p{margin:0 0 30px;color:#48645b}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+section{padding:clamp(18px,3vw,32px);background:white;border:1px solid #dde2da;border-radius:20px;min-width:0}
+h2{font-size:20px;margin:0}
+label{display:block;font-size:14px;font-weight:600;margin:16px 0 5px}
+input,textarea{display:block;width:100%;font:inherit;color:inherit;border:1px solid #becdc4;padding:10px;border-radius:8px;resize:vertical}
+article{background:#143b32;color:white;display:flex;flex-direction:column;padding:30px;border-radius:20px;min-width:0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.65 monospace;color:#e5f4df;flex:1}
+button{font:600 14px system-ui;background:#eaf0e6;color:#173f35;border:0;border-radius:8px;padding:10px 14px;cursor:pointer}
+button:hover{filter:brightness(.93)}
+button:disabled{opacity:.5;cursor:default}
+#copy{background:#c2f17e;padding:14px}
+output{font-size:14px;margin-bottom:8px}
+footer{margin-top:20px;font-size:14px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+</style>
+<main>
+<header><strong>Making-2nd</strong><small>01 / HANDOFF</small></header>
+<h1>Pick up where you left off.</h1>
+<p>Capture the essentials, then copy a brief into your next AI chat.</p>
+<div class="grid">
+<section>
+<div class="row"><h2>Project notes</h2><button id="sample">Try example</button></div>
+<label for="project">Project</label><input id="project" placeholder="Project name" maxlength="120">
+<label for="goal">Goal</label><textarea id="goal" rows="2" placeholder="What are you building?"></textarea>
+<label for="decisions">Decisions</label><textarea id="decisions" rows="3" placeholder="What should stay the same?"></textarea>
+<label for="next">Next step</label><textarea id="next" rows="2" placeholder="Where should the next chat begin?"></textarea>
+</section>
+<article>
+<div class="row"><h2>Handoff preview</h2><small>MARKDOWN</small></div>
+<pre id="preview" tabindex="0"></pre>
+<output role="status"></output>
+<button id="copy">Copy handoff</button>
+</article>
+</div>
+<footer>Notes stay in this tab. Review for secrets before sharing.<button id="clear">Clear notes</button></footer>
+</main>
+<script>
+const fields = [...document.querySelectorAll('input,textarea')];
+const preview = document.querySelector('pre');
+const statusLine = document.querySelector('output');
+const copyButton = document.querySelector('#copy');
+function refresh() {
+  const headings = ['# ', '## Goal\n', '## Decisions\n', '## Next step\n'];
+  const brief = fields.map((field,i) => field.value.trim() && headings[i]+field.value.trim())
+    .filter(Boolean).join('\n\n');
+  preview.textContent = brief || 'Your notes will appear here.';
+  copyButton.disabled = !brief;
+  statusLine.textContent = '';
+}
+function replaceNotes(values) {
+  if (fields.some(field => field.value) && !confirm('Replace your current notes?')) return;
+  fields.forEach((field,i) => field.value = values[i] || '');
+  refresh();
+}
+document.querySelector('#sample').onclick = () => replaceNotes([
+  'Seed Library','Help neighbors exchange seeds.',
+  'Use a public catalog. Keep member addresses private.',
+  'Sketch a mobile search screen for the catalog.'
+]);
+document.querySelector('#clear').onclick = () => replaceNotes([]);
+copyButton.onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(preview.textContent);
+    statusLine.textContent = 'Copied to clipboard.';
+  } catch {
+    window.getSelection().selectAllChildren(preview);
+    statusLine.textContent = 'Copy the selected text manually.';
+  }
+};
+document.addEventListener('input', refresh);
+refresh();
+</script>
+</html>

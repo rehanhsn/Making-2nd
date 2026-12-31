@@ -1,0 +1,11 @@
+# Building Making-2nd in public
+
+## Day 1 · A handoff between AI chats
+
+I’m building Making-2nd so switching AI chats doesn’t mean explaining a project from scratch. Today’s first feature turns your goal, decisions and next step into a Markdown brief you can review and copy. It works without an API key. Cloud sync comes later.
+
+What do you always have to re-explain to a new chat? Try the example and [join the project](https://github.com/rehanhsn/Making-2nd). Our first contributor tasks are Markdown downloads and a live character count.
+
+## For each update
+
+Write what changed, how you tested it, what remains and one way people can help. Link the public issue or commit. Use a fictional project and review the entire screenshot, including tabs and account menus. Omit private chats, tokens, real customer data, unpublished vulnerabilities and raw logs. Get consent before crediting people outside GitHub.

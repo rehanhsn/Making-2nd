@@ -1,0 +1,9 @@
+.env*
+*.pem
+*.key
+*.log
+node_modules/
+.venv/
+.cache/
+private/
+.DS_Store

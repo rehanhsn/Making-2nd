@@ -4,7 +4,7 @@ from shutil import which
 from playwright.sync_api import sync_playwright
 
 with sync_playwright() as runner:
-    browser = runner.chromium.launch(executable_path=which("chromium"))
+    browser = runner.chromium.launch(executable_path=which("google-chrome") or which("chromium"))
     for width in (360, 1280):
         page = browser.new_page(viewport={"width": width, "height": 800})
         requests = []

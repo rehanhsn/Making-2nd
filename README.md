@@ -22,3 +22,5 @@ Maintainers with project write access can import the first eight issues from the
 - Read [how to contribute](CONTRIBUTING.md), our [code of conduct](CODE_OF_CONDUCT.md) and [security policy](SECURITY.md).
 
 [Apache License 2.0](LICENSE) permits reuse and commercial forks under its terms. Contributors retain copyright in their work.
+
+For manual card updates, see the [Project 4 workflow guide](docs/PROJECT_MANAGER.md).
